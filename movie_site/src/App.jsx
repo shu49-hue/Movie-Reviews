@@ -4,16 +4,6 @@ import './App.css';
 import Search from './components/search';
 import useDebounce from './useDebounce';
 
-const API_BASE_URL = 'https://api.themoviedb.org/3';
-const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
-
-const API_OPTIONS = {
-  method: 'GET',
-  headers: {
-    accept: 'application/json',
-    Authorization: `Bearer ${API_KEY}`,
-  },
-};
 
 const App = () => {
   const [showSearch, setShowSearch] = useState('');
@@ -32,13 +22,10 @@ const App = () => {
 
     try {
       const endpoint = query
-        ? `/search/movie?query=${encodeURIComponent(query)}`
-        : '/movie/popular';
+  ? `/api/movies?query=${encodeURIComponent(query)}`
+  : '/api/movies';
 
-      const response = await fetch(
-        `${API_BASE_URL}${endpoint}`,
-        API_OPTIONS
-      );
+const response = await fetch(endpoint);
 
       if (!response.ok) {
         throw new Error(`API error: ${response.status}`);
