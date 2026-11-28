@@ -20,12 +20,12 @@ const App = () => {
     setLoading(true);
     setError(null);
 
-    try {
+        try {
       const endpoint = query
-  ? `/api/movies?query=${encodeURIComponent(query)}`
-  : '/api/movies';
+        ? `/api/movies?query=${encodeURIComponent(query)}`
+        : '/api/movies';
 
-const response = await fetch(endpoint);
+      const response = await fetch(endpoint);
 
       if (!response.ok) {
         throw new Error(`API error: ${response.status}`);
