@@ -1,9 +1,7 @@
-
 import { useState, useEffect } from 'react';
 import './App.css';
 import Search from './components/search';
 import useDebounce from './useDebounce';
-
 
 const App = () => {
   const [showSearch, setShowSearch] = useState('');
@@ -11,7 +9,6 @@ const App = () => {
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // Debounce hook belongs inside the App component
   const debouncedSearch = useDebounce(showSearch, 600);
 
   const fetchMovies = async (query = '') => {
@@ -20,7 +17,7 @@ const App = () => {
     setLoading(true);
     setError(null);
 
-        try {
+    try {
       const endpoint = query
         ? `/api/movies?query=${encodeURIComponent(query)}`
         : '/api/movies';
@@ -85,6 +82,7 @@ const App = () => {
                 }
                 alt={movie.title}
               />
+
               <h3>{movie.title}</h3>
               <p>⭐ {movie.vote_average}</p>
             </div>
